@@ -1,0 +1,27 @@
+"""HTTP smoke check; standard library only, also used against the CI container."""
+import json
+import sys
+import time
+from urllib.request import Request, urlopen
+
+base = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8080'
+for attempt in range(30):
+    try:
+        with urlopen(base+'/v2/health/ready', timeout=2) as response:
+            assert response.status == 200
+        break
+    except (OSError, AssertionError):
+        if attempt == 29:
+            raise
+        time.sleep(1)
+with urlopen(base+'/v2/models/mnist', timeout=5) as response:
+    metadata = json.load(response)
+payload = {'id':'smoke', 'inputs':[{**metadata['inputs'][0], 'data':[0.0]*784}]}
+request = Request(base+'/v2/models/mnist/infer', data=json.dumps(payload).encode(),
+                  headers={'Content-Type':'application/json'})
+with urlopen(request, timeout=10) as response:
+    result = json.load(response)
+assert result['id'] == 'smoke'
+assert result['outputs'][0]['shape'] == [1,10]
+assert len(result['outputs'][0]['data']) == 10
+print(json.dumps(result, indent=2))

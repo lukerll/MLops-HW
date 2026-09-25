@@ -1,0 +1,75 @@
+name: Test, build and publish
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+  container:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Image name
+        id: image
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: echo "name=ghcr.io/${REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - name: Build local image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: mnist-ci:test
+      - name: Check size and HTTP inference
+        run: |
+          size=$(docker image inspect mnist-ci:test --format '{{.Size}}')
+          test "$size" -lt 1000000000
+          docker run -d --name mnist-ci --cpus=4 --memory=16g -p 127.0.0.1:8080:8080 mnist-ci:test
+          python3 scripts/smoke.py
+      - name: Container logs
+        if: always()
+        run: docker logs mnist-ci || true
+      - name: Stop container
+        if: always()
+        run: docker rm -f mnist-ci || true
+      - uses: docker/login-action@v3
+        if: github.event_name != 'pull_request'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish tested image
+        if: github.event_name != 'pull_request'
+        env:
+          IMAGE: ${{ steps.image.outputs.name }}
+          COMMIT: ${{ github.sha }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          docker tag mnist-ci:test "$IMAGE:sha-$COMMIT"
+          docker push "$IMAGE:sha-$COMMIT"
+          if [ "$REF_TYPE" = tag ]; then
+            docker tag mnist-ci:test "$IMAGE:$REF_NAME"
+            docker push "$IMAGE:$REF_NAME"
+          elif [ "$REF_NAME" = main ]; then
+            docker tag mnist-ci:test "$IMAGE:latest"
+            docker push "$IMAGE:latest"
+          fi
