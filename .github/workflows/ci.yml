@@ -42,7 +42,7 @@ jobs:
         run: |
           size=$(docker image inspect mnist-ci:test --format '{{.Size}}')
           test "$size" -lt 1000000000
-          docker run -d --name mnist-ci --cpus=4 --memory=16g -p 127.0.0.1:8080:8080 mnist-ci:test
+          docker run -d --name mnist-ci --cpus=2 --memory=4g -p 127.0.0.1:8080:8080 mnist-ci:test
           python3 scripts/smoke.py
       - name: Container logs
         if: always()
