@@ -1,0 +1,1 @@
+error: docker sbom has been removed, please use "docker scout sbom" command instead

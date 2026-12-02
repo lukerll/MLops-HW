@@ -3,13 +3,13 @@ import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Any
 
 import numpy as np
 from fastapi import FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.model import Model
@@ -40,7 +40,18 @@ class BodyLimit:
                 break
         if scope["method"] == "POST" and scope["path"].endswith("/infer"):
             try:
-                json.loads(body, parse_constant=reject_constant)
+                parsed = json.loads(body, parse_constant=reject_constant)
+                def check_unicode(value):
+                    if isinstance(value, str):
+                        value.encode("utf-8", errors="strict")
+                    elif isinstance(value, list):
+                        for item in value:
+                            check_unicode(item)
+                    elif isinstance(value, dict):
+                        for key, item in value.items():
+                            check_unicode(key)
+                            check_unicode(item)
+                check_unicode(parsed)
             except (ValueError, UnicodeError, RecursionError):
                 return await JSONResponse({"error": "Invalid JSON body"}, 400)(scope, receive, send)
         delivered = False
@@ -63,7 +74,23 @@ class Input(StrictModel):
     name: str
     datatype: Literal["FP32"]
     shape: list[Annotated[int, Field(strict=True, gt=0)]] = Field(min_length=4, max_length=4)
-    data: list[StrictFloat | StrictInt] = Field(min_length=784, max_length=784)
+    data: list[Any]
+
+    @field_validator("data")
+    @classmethod
+    def validate_tensor(cls, data):
+        def visit(value, shape):
+            if not isinstance(value, list) or len(value) != shape[0]:
+                raise ValueError("Data must be flat [784] or nested [1,1,28,28]")
+            if len(shape) > 1:
+                return [number for row in value for number in visit(row, shape[1:])]
+            for number in value:
+                if type(number) not in (int, float):
+                    raise ValueError("FP32 data must contain numbers, excluding booleans")
+                if not -float(np.finfo(np.float32).max) <= number <= float(np.finfo(np.float32).max):
+                    raise ValueError("Data must contain finite FP32 numbers")
+            return value
+        return visit(data, [784] if len(data) == 784 else [1, 1, 28, 28])
 
 
 class Output(StrictModel):

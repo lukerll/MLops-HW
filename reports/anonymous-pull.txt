@@ -1,0 +1,4 @@
+latest: Pulling from lukerll/mlops-hw1
+Digest: sha256:6bf31b797fe39619b0c5325c749d6dc30f5ff19cb7d50c863e12e4f9c5a489c5
+Status: Image is up to date for ghcr.io/lukerll/mlops-hw1:latest
+ghcr.io/lukerll/mlops-hw1:latest

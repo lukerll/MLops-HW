@@ -1,4 +1,4 @@
-"""Run the original opset-1 model without rewriting its weights or graph."""
+"""Выполнение исходной модели без изменения её весов и структуры вычислений."""
 from pathlib import Path
 from threading import Lock
 

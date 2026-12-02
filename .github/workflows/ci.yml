@@ -44,6 +44,22 @@ jobs:
           test "$size" -lt 1000000000
           docker run -d --name mnist-ci --cpus=2 --memory=4g -p 127.0.0.1:8080:8080 mnist-ci:test
           python3 scripts/smoke.py
+          python3 scripts/http_fuzz.py
+      - name: Generate image SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          image: mnist-ci:test
+          format: spdx-json
+          output-file: reports/sbom.spdx.json
+          upload-artifact: false
+      - name: Check SBOM inventory
+        run: python3 scripts/check_sbom.py reports/sbom.spdx.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: image-sbom
+          path: reports/sbom.spdx.json
+          if-no-files-found: warn
       - name: Container logs
         if: always()
         run: docker logs mnist-ci || true
@@ -73,3 +89,9 @@ jobs:
             docker tag mnist-ci:test "$IMAGE:latest"
             docker push "$IMAGE:latest"
           fi
+      - name: Verify anonymous pull of published commit
+        if: github.event_name != 'pull_request'
+        env:
+          IMAGE: ${{ steps.image.outputs.name }}
+          COMMIT: ${{ github.sha }}
+        run: docker --config "$(mktemp -d)" pull --platform linux/amd64 "$IMAGE:sha-$COMMIT"

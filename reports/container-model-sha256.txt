@@ -1,0 +1,1 @@
+22239f3fcc38f34d02eecd6869aed15b93f8e3e1125dda48990d244a5e113d49  /service/model/mnist-1.onnx

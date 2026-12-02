@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-02T17:15:41.589633+00:00",
+  "duration_s": 60.07188387500355,
+  "concurrency": 16,
+  "assignment_4cpu_16gib": false,
+  "requests": 10019,
+  "rps": 166.78351590982808,
+  "successful_rps": 166.78351590982808,
+  "errors": 0,
+  "statuses": {
+    "200": 10019
+  },
+  "latency_all_ms": {
+    "50": 93.2637500227429,
+    "95": 109.12721279310063,
+    "99": 121.63280293927521
+  },
+  "resource_summary": {
+    "sample_count": 30,
+    "cpu_mean_percent": 107.55033333333334,
+    "cpu_peak_percent": 120.58,
+    "memory_mean_bytes": 83662383.9,
+    "memory_peak_bytes": 84819313
+  },
+  "method": "20 warmups, closed loop, client on host, percentiles include errors; Docker CPU 400% equals 4 cores"
+}

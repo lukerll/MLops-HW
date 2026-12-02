@@ -40,7 +40,7 @@ def test_inference(client, payload, path):
     output = body['outputs'][0]
     assert output['shape'] == [1, 10]
     assert output['datatype'] == 'FP32'
-    # For a zero image this graph produces the final bias exactly.
+    # Для нулевого изображения результат совпадает со смещением выходного слоя.
     np.testing.assert_allclose(output['data'], [-.0448560268,.00779166119,.0681008175,
         .0299937408,-.126409635,.14021875,-.0552849025,-.0493838154,.0843220502,-.0545404144])
     payload['inputs'][0]['data'] = [255.0] * 784

@@ -6,3 +6,5 @@
 tests
 *.log
 .env
+reports
+*.zip
