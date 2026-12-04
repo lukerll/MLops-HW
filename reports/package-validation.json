@@ -13,5 +13,5 @@
     "ghcr.io/lukerll/mlops-hw:v2.0.0",
     "ghcr.io/lukerll/mlops-hw:v2.0.1"
   ],
-  "published_images": "not verified; owner publication required"
+  "published_images": "not verified; publication required"
 }

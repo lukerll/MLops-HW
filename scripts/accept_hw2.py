@@ -1,4 +1,4 @@
-"""Практическая приемка только явно указанного тестового namespace."""
+"""Проверка сервиса в отдельном namespace."""
 import argparse
 import concurrent.futures
 import hashlib
@@ -12,12 +12,12 @@ import urllib.request
 p=argparse.ArgumentParser()
 p.add_argument('namespace')
 p.add_argument('--second-image',default='mlops-hw2:v2.0.1')
-p.add_argument('--only',help='Comma-separated checks to repeat, preserving existing results')
+p.add_argument('--only',help='Имена повторяемых проверок через запятую, остальные результаты сохраняются')
 p.add_argument('--port',type=int,default=28080)
 p.add_argument('--skip-hpa',action='store_true')
 a=p.parse_args()
 if not a.namespace.startswith('mlops-hw2-'):
-    p.error('Для безопасности namespace должен начинаться с mlops-hw2-')
+    p.error('Имя namespace должно начинаться с mlops-hw2-.')
 root=Path(__file__).resolve().parents[1]
 os.chdir(root)
 out=root/'reports'/'hw2-live';out.mkdir(parents=True,exist_ok=True)
@@ -53,7 +53,18 @@ def record(name,fn):
     except Exception as e:
         results[name]={'status':'failed','error':str(e)}
     (out/'results.json').write_text(json.dumps(results,indent=2,ensure_ascii=False)+'\n')
-    print(name,results[name]['status'],flush=True)
+    labels = {
+        'deployment_2': 'Две реплики и ресурсы',
+        'service_2': 'Доступ к сервису и запросы',
+        'configmap_2': 'Изменение настроек модели',
+        'pvc_job_2': 'Хранение и сохранность модели',
+        'probes_2': 'Восстановление реплик',
+        'rollout_1': 'Обновление и откат',
+        'database_1': 'База и изменение результата',
+        'hpa_1': 'Автоматическое изменение числа реплик',
+    }
+    status = 'пройдено' if results[name]['status'] == 'passed' else 'ошибка'
+    print(f'{labels.get(name, name)}: {status}', flush=True)
 
 pf=None
 pf_log=(out/'port-forward.log').open('a')
@@ -179,4 +190,7 @@ try:
 finally:
     if pf:pf.terminate();pf.wait(timeout=10)
     log.close();pf_log.close()
-if any(x['status']!='passed' for x in results.values()):raise SystemExit(1)
+if any(x['status'] != 'passed' for x in results.values()):
+    print('Есть ошибки. Подробности записаны в reports/hw2-live/results.json.', flush=True)
+    raise SystemExit(1)
+print('Все выбранные проверки пройдены. Результаты записаны в reports/hw2-live/results.json.', flush=True)

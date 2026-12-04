@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ ${PUBLISH_HW2:-no} != yes ]]; then
-  echo 'Для публикации подготовленных образов задайте PUBLISH_HW2=yes после проверки проекта.' >&2
+  echo 'Чтобы опубликовать образы, задайте PUBLISH_HW2=yes.' >&2
   exit 1
 fi
 IMAGE=ghcr.io/lukerll/mlops-hw
@@ -16,7 +16,7 @@ for release in v2.0.0 v2.0.1; do
     --build-arg MODEL_VERSION="$model" --build-arg SERVER_VERSION="$server" \
     --sbom=true --provenance=mode=max --tag "$IMAGE:$release" --push .
 done
-# Публичная видимость пакета задается владельцем в настройках GHCR.
+# Публичная видимость пакета задается в настройках GHCR.
 # Проверка не использует учетные данные текущего пользователя.
 cfg=$(mktemp -d)
 trap 'rm -rf "$cfg"' EXIT

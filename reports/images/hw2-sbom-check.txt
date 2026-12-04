@@ -20,7 +20,7 @@
     "typing-inspection",
     "uvicorn"
   ],
-  "require_instructor_approval": [
+  "additional_dependencies": [
     "annotated-doc",
     "annotated-types",
     "anyio",

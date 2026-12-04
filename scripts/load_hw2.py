@@ -1,4 +1,4 @@
-"""Нагрузка реальным inference, стандартная библиотека Python."""
+"""Нагрузочная проверка сервиса."""
 import argparse
 import concurrent.futures
 import json

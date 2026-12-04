@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish images to GHCR
+        description: Публикация образов в GHCR
         type: boolean
         default: false
 permissions:

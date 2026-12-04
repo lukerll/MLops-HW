@@ -1,4 +1,4 @@
-"""Проверка состава образа и выделение зависимостей, которые нужно согласовать."""
+"""Проверка наличия библиотек в списке компонентов образа."""
 import json
 import sys
 from pathlib import Path
@@ -14,4 +14,4 @@ python_packages = sorted({p['name'] for p in packages if any(
 if not {'fastapi', 'uvicorn', 'onnx', 'numpy', 'pydantic'} <= set(python_packages):
     raise SystemExit('SBOM lacks expected Python dependencies')
 print(json.dumps({'packages':len(packages),'python_packages':python_packages,
-                  'require_instructor_approval':sorted(set(python_packages)-allowed)}, indent=2))
+                  'additional_dependencies':sorted(set(python_packages)-allowed)}, indent=2))
