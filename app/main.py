@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.model import Model
+from app.features import feature_gain
 
 MAX_BODY = 64 * 1024
 
@@ -104,6 +105,10 @@ class InferRequest(StrictModel):
 
 
 def create_app(model_path: Path | None = None):
+    model_name = os.getenv("MODEL_NAME", "mnist")
+    configured_version = os.getenv("MODEL_VERSION", "1")
+    server_version = os.getenv("SERVER_VERSION", "1.0.0")
+
     @asynccontextmanager
     async def lifespan(app):
         path = model_path or Path(os.getenv("MODEL_PATH", Path(__file__).resolve().parents[1] / "model/mnist-1.onnx"))
@@ -111,7 +116,7 @@ def create_app(model_path: Path | None = None):
         yield
         app.state.model = None
 
-    app = FastAPI(title="MNIST Open Inference Protocol V2", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(title="MNIST Open Inference Protocol V2", version=server_version, lifespan=lifespan)
     app.state.model = None
     app.add_middleware(BodyLimit)
 
@@ -129,8 +134,8 @@ def create_app(model_path: Path | None = None):
         logging.getLogger(__name__).error("Inference service error", exc_info=exc)
         return JSONResponse({"error": "Internal server error"}, 500)
 
-    def get_model(name="mnist", version=None):
-        if name != "mnist" or version not in (None, "1"):
+    def get_model(name=None, version=None):
+        if (name is not None and name != model_name) or version not in (None, configured_version):
             raise HTTPException(404, "Model or version not found")
         if app.state.model is None:
             raise HTTPException(503, "Model is not ready")
@@ -138,7 +143,7 @@ def create_app(model_path: Path | None = None):
 
     @app.get("/v2")
     def server_metadata():
-        return {"name": "mnist-server", "version": "1.0.0", "extensions": []}
+        return {"name": "mnist-server", "version": server_version, "extensions": []}
 
     @app.get("/v2/health/live")
     def live():
@@ -159,7 +164,7 @@ def create_app(model_path: Path | None = None):
     @app.get("/v2/models/{model_name}/versions/{model_version}")
     def metadata(model_name: str, model_version: str | None = None):
         model = get_model(model_name, model_version)
-        return {"name": model_name, "versions": ["1"], "platform": "onnx_onnxv1",
+        return {"name": model_name, "versions": [configured_version], "platform": "onnx_onnxv1",
                 "inputs": model.inputs, "outputs": model.outputs}
 
     @app.post("/v2/models/{model_name}/infer")
@@ -170,7 +175,7 @@ def create_app(model_path: Path | None = None):
         expected = model.inputs[0]
         if tensor.name != expected["name"] or tensor.shape != expected["shape"]:
             raise HTTPException(400, "Invalid input name or shape; see model metadata")
-        if payload.parameters or tensor.parameters or any(x.parameters for x in payload.outputs or []):
+        if payload.parameters not in ({}, {"feature_key": "mnist:gain"}) or tensor.parameters or any(x.parameters for x in payload.outputs or []):
             raise HTTPException(400, "No optional parameters are supported")
         if payload.outputs and payload.outputs[0].name != model.outputs[0]["name"]:
             raise HTTPException(400, "Unknown output name")
@@ -178,11 +183,20 @@ def create_app(model_path: Path | None = None):
             values = np.asarray(tensor.data, dtype=np.float32).reshape(tensor.shape)
         if not np.isfinite(values).all():
             raise HTTPException(400, "Data must contain finite FP32 numbers")
+        if payload.parameters:
+            try:
+                gain = feature_gain()
+            except (OSError, ValueError, RuntimeError) as exc:
+                raise HTTPException(503, "Feature database unavailable") from exc
+            with np.errstate(over="ignore", invalid="ignore"):
+                values = values * np.float32(gain)
+            if not np.isfinite(values).all():
+                raise HTTPException(400, "Feature produced non-finite input")
         try:
             results = model.predict(values)
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from exc
-        response = {"model_name": model_name, "model_version": "1", "outputs": [
+        response = {"model_name": model_name, "model_version": configured_version, "outputs": [
             {**meta, "shape": list(value.shape), "data": value.flatten().tolist()}
             for meta, value in zip(model.outputs, results)]}
         if payload.id is not None:

@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checks": [
+    "transport",
+    "port consistency",
+    "request files",
+    "request shape",
+    "metadata and inference paths",
+    "initial image",
+    "HPA name and range",
+    "Secret name"
+  ],
+  "course_schema": "not supplied; field names assumed from assignment"
+}

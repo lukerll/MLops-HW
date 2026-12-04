@@ -1,0 +1,19 @@
+# Предполагаемая схема: точный пример курса не предоставлен.
+transport: http
+port: 8080
+request_example: examples/infer.json
+metadata_path: /v2/models/mnist
+inference_path: /v2/models/mnist/infer
+bonuses:
+  rollout:
+    first_image: ghcr.io/lukerll/mlops-hw:v2.0.0
+    second_image: ghcr.io/lukerll/mlops-hw:v2.0.1
+  hpa:
+    name: inference
+    min_replicas: 2
+    max_replicas: 3
+  feature_db:
+    secret: inference-db
+    request_example: examples/infer-db.json
+    key: mnist:gain
+    values: [0, 1]

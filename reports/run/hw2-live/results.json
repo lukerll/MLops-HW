@@ -1,0 +1,1103 @@
+{
+  "deployment_2": {
+    "status": "passed",
+    "evidence": {
+      "ready": 2,
+      "image": "mlops-hw2:v2.0.0",
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      }
+    }
+  },
+  "service_2": {
+    "status": "passed",
+    "evidence": {
+      "dns": "10.103.94.33\n{\"name\":\"mnist\",\"versions\":[\"1\"],\"platform\":\"onnx_onnxv1\",\"inputs\":[{\"name\":\"Input73\",\"datatype\":\"FP32\",\"shape\":[1,1,28,28]}],\"outputs\":[{\"name\":\"Plus422_Output_0\",\"datatype\":\"FP32\",\"shape\":[1,10]}]}\n",
+      "metadata": {
+        "name": "mnist",
+        "versions": [
+          "1"
+        ],
+        "platform": "onnx_onnxv1",
+        "inputs": [
+          {
+            "name": "Input73",
+            "datatype": "FP32",
+            "shape": [
+              1,
+              1,
+              28,
+              28
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Plus422_Output_0",
+            "datatype": "FP32",
+            "shape": [
+              1,
+              10
+            ]
+          }
+        ]
+      },
+      "inference": {
+        "model_name": "mnist",
+        "model_version": "1",
+        "outputs": [
+          {
+            "name": "Plus422_Output_0",
+            "datatype": "FP32",
+            "shape": [
+              1,
+              10
+            ],
+            "data": [
+              -1.7834080457687378,
+              -1.546523928642273,
+              -0.6232262849807739,
+              0.8309600949287415,
+              -1.6586135625839233,
+              1.6030704975128174,
+              2.7646822929382324,
+              -3.4099059104919434,
+              1.6252058744430542,
+              -0.16226574778556824
+            ]
+          }
+        ],
+        "id": "infer"
+      }
+    }
+  },
+  "configmap_2": {
+    "status": "passed",
+    "evidence": {
+      "name": "mnist-renamed",
+      "versions": [
+        "1"
+      ],
+      "platform": "onnx_onnxv1",
+      "inputs": [
+        {
+          "name": "Input73",
+          "datatype": "FP32",
+          "shape": [
+            1,
+            1,
+            28,
+            28
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Plus422_Output_0",
+          "datatype": "FP32",
+          "shape": [
+            1,
+            10
+          ]
+        }
+      ]
+    }
+  },
+  "pvc_job_2": {
+    "status": "passed",
+    "evidence": {
+      "job_uid": "aa679df5-718f-41c7-b180-49784dd06760",
+      "job_logs": "Model downloaded and verified: 22239f3fcc38f34d02eecd6869aed15b93f8e3e1125dda48990d244a5e113d49\n",
+      "replicas": [
+        "{\"sha256\": \"22239f3fcc38f34d02eecd6869aed15b93f8e3e1125dda48990d244a5e113d49\", \"mtime_ns\": 1796398591377893003}\n{\"model_name\":\"mnist\",\"model_version\":\"1\",\"outputs\":[{\"name\":\"Plus422_Output_0\",\"datatype\":\"FP32\",\"shape\":[1,10],\"data\":[-1.7834080457687378,-1.546523928642273,-0.6232262849807739,0.8309600949287415,-1.6586135625839233,1.6030704975128174,2.7646822929382324,-3.4099059104919434,1.6252058744430542,-0.16226574778556824]}],\"id\":\"infer\"}\n",
+        "{\"sha256\": \"22239f3fcc38f34d02eecd6869aed15b93f8e3e1125dda48990d244a5e113d49\", \"mtime_ns\": 1796398591377893003}\n{\"model_name\":\"mnist\",\"model_version\":\"1\",\"outputs\":[{\"name\":\"Plus422_Output_0\",\"datatype\":\"FP32\",\"shape\":[1,10],\"data\":[-1.7834080457687378,-1.546523928642273,-0.6232262849807739,0.8309600949287415,-1.6586135625839233,1.6030704975128174,2.7646822929382324,-3.4099059104919434,1.6252058744430542,-0.16226574778556824]}],\"id\":\"infer\"}\n",
+        "22239f3fcc38f34d02eecd6869aed15b93f8e3e1125dda48990d244a5e113d49 1796398591377893003\n",
+        "22239f3fcc38f34d02eecd6869aed15b93f8e3e1125dda48990d244a5e113d49 1796398591377893003\n"
+      ]
+    }
+  },
+  "probes_2": {
+    "status": "passed",
+    "evidence": {
+      "before": [
+        "c4a22da6-1ad2-4579-b1cb-0d5cf48b4722",
+        "1ffaeadc-460e-4a73-bd95-4c1903c241a3"
+      ],
+      "after": [
+        "1ffaeadc-460e-4a73-bd95-4c1903c241a3",
+        "aaf529ff-a70e-4347-b612-51ae7d28a54c"
+      ],
+      "ready": 2
+    }
+  },
+  "rollout_1": {
+    "status": "passed",
+    "evidence": {
+      "before": {
+        "name": "mnist-server",
+        "version": "2.0.0",
+        "extensions": []
+      },
+      "updated": {
+        "name": "mnist-server",
+        "version": "2.0.1",
+        "extensions": []
+      },
+      "model_updated": {
+        "name": "mnist",
+        "versions": [
+          "2"
+        ],
+        "platform": "onnx_onnxv1",
+        "inputs": [
+          {
+            "name": "Input73",
+            "datatype": "FP32",
+            "shape": [
+              1,
+              1,
+              28,
+              28
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Plus422_Output_0",
+            "datatype": "FP32",
+            "shape": [
+              1,
+              10
+            ]
+          }
+        ]
+      },
+      "rollback": {
+        "name": "mnist-server",
+        "version": "2.0.0",
+        "extensions": []
+      }
+    }
+  },
+  "database_1": {
+    "status": "passed",
+    "evidence": {
+      "responses": {
+        "0": {
+          "model_name": "mnist",
+          "model_version": "1",
+          "outputs": [
+            {
+              "name": "Plus422_Output_0",
+              "datatype": "FP32",
+              "shape": [
+                1,
+                10
+              ],
+              "data": [
+                -0.04485602676868439,
+                0.007791661191731691,
+                0.06810081750154495,
+                0.02999374084174633,
+                -0.1264096349477768,
+                0.14021874964237213,
+                -0.055284902453422546,
+                -0.04938381537795067,
+                0.08432205021381378,
+                -0.05454041436314583
+              ]
+            }
+          ],
+          "id": "infer-db"
+        },
+        "1": {
+          "model_name": "mnist",
+          "model_version": "1",
+          "outputs": [
+            {
+              "name": "Plus422_Output_0",
+              "datatype": "FP32",
+              "shape": [
+                1,
+                10
+              ],
+              "data": [
+                -1.7834080457687378,
+                -1.546523928642273,
+                -0.6232262849807739,
+                0.8309600949287415,
+                -1.6586135625839233,
+                1.6030704975128174,
+                2.7646822929382324,
+                -3.4099059104919434,
+                1.6252058744430542,
+                -0.16226574778556824
+              ]
+            }
+          ],
+          "id": "infer-db"
+        }
+      },
+      "each_replica": {
+        "0": {
+          "inference-5c5ddf49d7-kgrp6": {
+            "model_name": "mnist",
+            "model_version": "1",
+            "outputs": [
+              {
+                "name": "Plus422_Output_0",
+                "datatype": "FP32",
+                "shape": [
+                  1,
+                  10
+                ],
+                "data": [
+                  -0.04485602676868439,
+                  0.007791661191731691,
+                  0.06810081750154495,
+                  0.02999374084174633,
+                  -0.1264096349477768,
+                  0.14021874964237213,
+                  -0.055284902453422546,
+                  -0.04938381537795067,
+                  0.08432205021381378,
+                  -0.05454041436314583
+                ]
+              }
+            ],
+            "id": "infer-db"
+          },
+          "inference-5c5ddf49d7-sbg2x": {
+            "model_name": "mnist",
+            "model_version": "1",
+            "outputs": [
+              {
+                "name": "Plus422_Output_0",
+                "datatype": "FP32",
+                "shape": [
+                  1,
+                  10
+                ],
+                "data": [
+                  -0.04485602676868439,
+                  0.007791661191731691,
+                  0.06810081750154495,
+                  0.02999374084174633,
+                  -0.1264096349477768,
+                  0.14021874964237213,
+                  -0.055284902453422546,
+                  -0.04938381537795067,
+                  0.08432205021381378,
+                  -0.05454041436314583
+                ]
+              }
+            ],
+            "id": "infer-db"
+          }
+        },
+        "1": {
+          "inference-5c5ddf49d7-kgrp6": {
+            "model_name": "mnist",
+            "model_version": "1",
+            "outputs": [
+              {
+                "name": "Plus422_Output_0",
+                "datatype": "FP32",
+                "shape": [
+                  1,
+                  10
+                ],
+                "data": [
+                  -1.7834080457687378,
+                  -1.546523928642273,
+                  -0.6232262849807739,
+                  0.8309600949287415,
+                  -1.6586135625839233,
+                  1.6030704975128174,
+                  2.7646822929382324,
+                  -3.4099059104919434,
+                  1.6252058744430542,
+                  -0.16226574778556824
+                ]
+              }
+            ],
+            "id": "infer-db"
+          },
+          "inference-5c5ddf49d7-sbg2x": {
+            "model_name": "mnist",
+            "model_version": "1",
+            "outputs": [
+              {
+                "name": "Plus422_Output_0",
+                "datatype": "FP32",
+                "shape": [
+                  1,
+                  10
+                ],
+                "data": [
+                  -1.7834080457687378,
+                  -1.546523928642273,
+                  -0.6232262849807739,
+                  0.8309600949287415,
+                  -1.6586135625839233,
+                  1.6030704975128174,
+                  2.7646822929382324,
+                  -3.4099059104919434,
+                  1.6252058744430542,
+                  -0.16226574778556824
+                ]
+              }
+            ],
+            "id": "infer-db"
+          }
+        }
+      },
+      "unauthenticated": "NOAUTH Authentication required.\n\n",
+      "secret_type": "Opaque"
+    }
+  },
+  "hpa_1": {
+    "status": "passed",
+    "evidence": {
+      "samples": [
+        {
+          "time": 1796398708.86053,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "recommended size matches current size",
+                "reason": "ReadyForNewScale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the desired count is within the acceptable range",
+                "reason": "DesiredWithinRange",
+                "status": "False",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 19,
+                    "averageValue": "19m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 2
+          }
+        },
+        {
+          "time": 1796398713.9151099,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "recommended size matches current size",
+                "reason": "ReadyForNewScale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the desired count is within the acceptable range",
+                "reason": "DesiredWithinRange",
+                "status": "False",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 19,
+                    "averageValue": "19m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 2
+          }
+        },
+        {
+          "time": 1796398718.971905,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "recommended size matches current size",
+                "reason": "ReadyForNewScale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the desired count is within the acceptable range",
+                "reason": "DesiredWithinRange",
+                "status": "False",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 19,
+                    "averageValue": "19m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 2
+          }
+        },
+        {
+          "time": 1796398724.051478,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA controller was able to update the target scale to 3",
+                "reason": "SucceededRescale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is more than the maximum replica count",
+                "reason": "TooManyReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 495,
+                    "averageValue": "495m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 3,
+            "lastScaleTime": "2026-12-04T15:38:41Z"
+          }
+        },
+        {
+          "time": 1796398729.112897,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA controller was able to update the target scale to 3",
+                "reason": "SucceededRescale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is more than the maximum replica count",
+                "reason": "TooManyReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 495,
+                    "averageValue": "495m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 3,
+            "lastScaleTime": "2026-12-04T15:38:41Z"
+          }
+        },
+        {
+          "time": 1796398734.168822,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA controller was able to update the target scale to 3",
+                "reason": "SucceededRescale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is more than the maximum replica count",
+                "reason": "TooManyReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 495,
+                    "averageValue": "495m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 3,
+            "lastScaleTime": "2026-12-04T15:38:41Z"
+          }
+        },
+        {
+          "time": 1796398739.220499,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA controller was able to update the target scale to 3",
+                "reason": "SucceededRescale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is more than the maximum replica count",
+                "reason": "TooManyReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 495,
+                    "averageValue": "495m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 3,
+            "lastScaleTime": "2026-12-04T15:38:41Z"
+          }
+        },
+        {
+          "time": 1796398744.28192,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA controller was able to update the target scale to 3",
+                "reason": "SucceededRescale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is more than the maximum replica count",
+                "reason": "TooManyReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 495,
+                    "averageValue": "495m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 3,
+            "lastScaleTime": "2026-12-04T15:38:41Z"
+          }
+        },
+        {
+          "time": 1796398749.3384871,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA controller was able to update the target scale to 3",
+                "reason": "SucceededRescale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is more than the maximum replica count",
+                "reason": "TooManyReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 495,
+                    "averageValue": "495m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 3,
+            "lastScaleTime": "2026-12-04T15:38:41Z"
+          }
+        },
+        {
+          "time": 1796398754.392069,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA controller was able to update the target scale to 3",
+                "reason": "SucceededRescale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is more than the maximum replica count",
+                "reason": "TooManyReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 495,
+                    "averageValue": "495m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 3,
+            "lastScaleTime": "2026-12-04T15:38:41Z"
+          }
+        },
+        {
+          "time": 1796398759.446486,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA controller was able to update the target scale to 3",
+                "reason": "SucceededRescale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is more than the maximum replica count",
+                "reason": "TooManyReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 495,
+                    "averageValue": "495m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 3,
+            "lastScaleTime": "2026-12-04T15:38:41Z"
+          }
+        },
+        {
+          "time": 1796398764.504962,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA controller was able to update the target scale to 3",
+                "reason": "SucceededRescale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is more than the maximum replica count",
+                "reason": "TooManyReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 495,
+                    "averageValue": "495m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 3,
+            "lastScaleTime": "2026-12-04T15:38:41Z"
+          }
+        },
+        {
+          "time": 1796398769.574327,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA controller was able to update the target scale to 3",
+                "reason": "SucceededRescale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is more than the maximum replica count",
+                "reason": "TooManyReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 495,
+                    "averageValue": "495m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 3,
+            "lastScaleTime": "2026-12-04T15:38:41Z"
+          }
+        },
+        {
+          "time": 1796398774.6310039,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA controller was able to update the target scale to 3",
+                "reason": "SucceededRescale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is more than the maximum replica count",
+                "reason": "TooManyReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 495,
+                    "averageValue": "495m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 3,
+            "lastScaleTime": "2026-12-04T15:38:41Z"
+          }
+        },
+        {
+          "time": 1796398779.682257,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA controller was able to update the target scale to 3",
+                "reason": "SucceededRescale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is more than the maximum replica count",
+                "reason": "TooManyReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 495,
+                    "averageValue": "495m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 2,
+            "desiredReplicas": 3,
+            "lastScaleTime": "2026-12-04T15:38:41Z"
+          }
+        },
+        {
+          "time": 1796398784.741736,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "recommended size matches current size",
+                "reason": "ReadyForNewScale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is more than the maximum replica count",
+                "reason": "TooManyReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 929,
+                    "averageValue": "929m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 3,
+            "desiredReplicas": 3,
+            "lastScaleTime": "2026-12-04T15:38:41Z"
+          }
+        },
+        {
+          "time": 1796398963.3512802,
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA controller was able to update the target scale to 2",
+                "reason": "SucceededRescale",
+                "status": "True",
+                "type": "AbleToScale"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:37:41Z",
+                "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+                "reason": "ValidMetricFound",
+                "status": "True",
+                "type": "ScalingActive"
+              },
+              {
+                "lastTransitionTime": "2026-12-04T15:38:41Z",
+                "message": "the desired replica count is less than the minimum replica count",
+                "reason": "TooFewReplicas",
+                "status": "True",
+                "type": "ScalingLimited"
+              }
+            ],
+            "currentMetrics": [
+              {
+                "resource": {
+                  "current": {
+                    "averageUtilization": 3,
+                    "averageValue": "3m"
+                  },
+                  "name": "cpu"
+                },
+                "type": "Resource"
+              }
+            ],
+            "currentReplicas": 3,
+            "desiredReplicas": 2,
+            "lastScaleTime": "2026-12-04T15:42:41Z"
+          }
+        }
+      ],
+      "load": "{\"success\": 68077, \"errors\": 0, \"seconds\": 180, \"workers\": 16}\n",
+      "ready_after": 2
+    }
+  }
+}

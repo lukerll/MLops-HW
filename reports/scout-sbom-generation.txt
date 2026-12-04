@@ -1,8 +1,0 @@
-    ...Storing image for indexing
-    ✓ Image stored for indexing
-    ...Indexing
-    ✓ Indexed 141 packages
-    ✓ Provenance obtained from attestation
-    ...Pulling
-    ✓ Pulled
-    ✓ Report written to reports/sbom.spdx.json

@@ -1,0 +1,61 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "model-storage"
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "model-storage"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "model-storage"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "anchor",
+            "image": "python:3.12.13-slim",
+            "command": [
+              "python",
+              "-c",
+              "import time; time.sleep(31536000)"
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "5m",
+                "memory": "16Mi"
+              },
+              "limits": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "model",
+                "mountPath": "/models",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "model",
+            "persistentVolumeClaim": {
+              "claimName": "inference-data",
+              "readOnly": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

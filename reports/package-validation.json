@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "repository": "lukerll/MLops-HW",
+  "branch": "HW2-Kubernetes-Deployment",
+  "tests": 50,
+  "model_and_original_tests": "unchanged",
+  "manifests": "server dry-run passed",
+  "check_values": "consistent",
+  "course_schema": "not supplied",
+  "workflow_branch_check": "configured",
+  "workflow_release_tag": "hw2-release-*",
+  "target_images": [
+    "ghcr.io/lukerll/mlops-hw:v2.0.0",
+    "ghcr.io/lukerll/mlops-hw:v2.0.1"
+  ],
+  "published_images": "not verified; owner publication required"
+}

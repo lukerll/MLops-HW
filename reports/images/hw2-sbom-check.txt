@@ -1,0 +1,40 @@
+{
+  "packages": 142,
+  "python_packages": [
+    "annotated-doc",
+    "annotated-types",
+    "anyio",
+    "click",
+    "fastapi",
+    "h11",
+    "idna",
+    "ml-dtypes",
+    "numpy",
+    "onnx",
+    "pip",
+    "protobuf",
+    "pydantic",
+    "pydantic-core",
+    "starlette",
+    "typing-extensions",
+    "typing-inspection",
+    "uvicorn"
+  ],
+  "require_instructor_approval": [
+    "annotated-doc",
+    "annotated-types",
+    "anyio",
+    "click",
+    "h11",
+    "idna",
+    "ml-dtypes",
+    "numpy",
+    "pip",
+    "protobuf",
+    "pydantic",
+    "pydantic-core",
+    "starlette",
+    "typing-extensions",
+    "typing-inspection"
+  ]
+}

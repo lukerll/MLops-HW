@@ -1,0 +1,8 @@
+NAME                             READY   STATUS      RESTARTS   AGE     IP          NODE             NOMINATED NODE   READINESS GATES
+dns-check                        0/1     Completed   0          7m      10.1.0.41   docker-desktop   <none>           <none>
+inference-5c5ddf49d7-8msxz       1/1     Running     0          5m1s    10.1.0.53   docker-desktop   <none>           <none>
+inference-5c5ddf49d7-kgrp6       1/1     Running     0          5m28s   10.1.0.51   docker-desktop   <none>           <none>
+inference-load                   0/1     Completed   0          5m14s   10.1.0.52   docker-desktop   <none>           <none>
+model-download-hskvw             0/1     Completed   0          8m2s    10.1.0.36   docker-desktop   <none>           <none>
+model-storage-587c8594fb-7gjmp   1/1     Running     0          8m3s    10.1.0.37   docker-desktop   <none>           <none>
+redis-6cbbc985c-5vqkn            1/1     Running     0          7m9s    10.1.0.38   docker-desktop   <none>           <none>

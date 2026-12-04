@@ -1,0 +1,22 @@
+{
+  "model/mnist-1.onnx": {
+    "original": "22239f3fcc38f34d02eecd6869aed15b93f8e3e1125dda48990d244a5e113d49",
+    "hw2": "22239f3fcc38f34d02eecd6869aed15b93f8e3e1125dda48990d244a5e113d49",
+    "identical": true
+  },
+  "tests/test_api.py": {
+    "original": "35651febf3a0da7a42d095c0e1638e1c21bc05078ec9fc2e5fdad624dfc649db",
+    "hw2": "35651febf3a0da7a42d095c0e1638e1c21bc05078ec9fc2e5fdad624dfc649db",
+    "identical": true
+  },
+  "tests/test_regressions.py": {
+    "original": "3b97f1f26965b08d9c1ffe90cf7fcd66b3ee82dc493ff360ca7ab9c251ba1c41",
+    "hw2": "3b97f1f26965b08d9c1ffe90cf7fcd66b3ee82dc493ff360ca7ab9c251ba1c41",
+    "identical": true
+  },
+  "app/model.py": {
+    "original": "69a33469436fb903d68a7c0bb9e80a0bf30b5e6cdc632db2f428ffb59001b3af",
+    "hw2": "69a33469436fb903d68a7c0bb9e80a0bf30b5e6cdc632db2f428ffb59001b3af",
+    "identical": true
+  }
+}

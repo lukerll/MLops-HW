@@ -1,0 +1,69 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "model-download"
+  },
+  "spec": {
+    "backoffLimit": 3,
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "model-download"
+        }
+      },
+      "spec": {
+        "restartPolicy": "OnFailure",
+        "containers": [
+          {
+            "name": "download",
+            "image": "python:3.12.13-slim",
+            "command": [
+              "python",
+              "-c",
+              "import hashlib, os, pathlib, urllib.request\np=pathlib.Path('/models/mnist-1.onnx')\nexpected='22239f3fcc38f34d02eecd6869aed15b93f8e3e1125dda48990d244a5e113d49'\nif p.exists():\n assert hashlib.sha256(p.read_bytes()).hexdigest()==expected, 'Existing model hash mismatch'\n print('Model already verified; download skipped', flush=True)\nelse:\n data=urllib.request.urlopen('https://huggingface.co/onnxmodelzoo/mnist-1/resolve/16c6d2bc15b28b69752d300bfdac5e91c1e19d4b/mnist-1.onnx',timeout=60).read()\n assert hashlib.sha256(data).hexdigest()==expected, 'Download hash mismatch'\n tmp=p.with_suffix('.tmp'); tmp.write_bytes(data); tmp.chmod(0o644); os.replace(tmp,p)\n print('Model downloaded and verified: '+expected, flush=True)\n"
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "cpu": "500m",
+                "memory": "128Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "model",
+                "mountPath": "/models"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "model",
+            "persistentVolumeClaim": {
+              "claimName": "inference-data"
+            }
+          }
+        ],
+        "affinity": {
+          "podAffinity": {
+            "requiredDuringSchedulingIgnoredDuringExecution": [
+              {
+                "labelSelector": {
+                  "matchLabels": {
+                    "app": "model-storage"
+                  }
+                },
+                "topologyKey": "kubernetes.io/hostname"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{"level":"info","msg":"Storing image for indexing","time":"2026-12-04T11:52:27+03:00"}
+{"level":"info","msg":"Image stored for indexing","time":"2026-12-04T11:52:33+03:00"}
+{"level":"info","msg":"Indexing","time":"2026-12-04T11:52:34+03:00"}
+{"level":"info","msg":"Indexed 141 packages\n","time":"2026-12-04T11:52:50+03:00"}
+{"level":"info","msg":"Provenance obtained from attestation","time":"2026-12-04T11:52:50+03:00"}
+{"level":"info","msg":"Pulling","time":"2026-12-04T11:52:50+03:00"}
+{"level":"info","msg":"Pulled","time":"2026-12-04T11:52:53+03:00"}

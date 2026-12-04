@@ -1,0 +1,8 @@
+deployment_2 passed
+service_2 passed
+configmap_2 passed
+pvc_job_2 passed
+probes_2 passed
+rollout_1 passed
+database_1 passed
+hpa_1 passed

@@ -1,0 +1,18 @@
+namespace/mlops-hw2-rerun-20261204 created
+secret/inference-db created
+configmap/inference-config created
+persistentvolumeclaim/inference-data created
+deployment.apps/model-storage created
+job.batch/model-download created
+job.batch/model-download condition met
+deployment.apps/redis created
+service/redis created
+Waiting for deployment "redis" rollout to finish: 0 of 1 updated replicas are available...
+deployment "redis" successfully rolled out
+OK
+deployment.apps/inference created
+service/inference created
+Waiting for deployment "inference" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "inference" rollout to finish: 1 of 2 updated replicas are available...
+deployment "inference" successfully rolled out
+horizontalpodautoscaler.autoscaling/inference created

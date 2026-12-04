@@ -1,0 +1,134 @@
+LAST SEEN   TYPE      REASON                  OBJECT                                 MESSAGE
+8m3s        Normal    ScalingReplicaSet       deployment/model-storage               Scaled up replica set model-storage-587c8594fb from 0 to 1
+8m3s        Warning   ProvisioningFailed      persistentvolumeclaim/inference-data   Error saving claim: Unauthorized
+8m3s        Warning   FailedCreate            job/model-download                     Error creating: Unauthorized
+8m3s        Warning   FailedCreate            replicaset/model-storage-587c8594fb    Error creating: Unauthorized
+8m3s        Normal    SuccessfulCreate        replicaset/model-storage-587c8594fb    Created pod: model-storage-587c8594fb-7gjmp
+8m3s        Warning   ReplicaSetCreateError   deployment/model-storage               Failed to create new replica set "model-storage-587c8594fb": Unauthorized
+8m2s        Normal    SuccessfulCreate        job/model-download                     Created pod: model-download-hskvw
+7m14s       Warning   FailedScheduling        pod/model-download-hskvw               0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+7m14s       Normal    Scheduled               pod/model-storage-587c8594fb-7gjmp     Successfully assigned mlops-hw2-rerun-20261204/model-storage-587c8594fb-7gjmp to docker-desktop
+7m14s       Normal    ProvisioningSucceeded   persistentvolumeclaim/inference-data   Successfully provisioned volume pvc-67381258-9885-401e-94e1-691e62c747bf
+7m14s       Normal    Scheduled               pod/model-download-hskvw               Successfully assigned mlops-hw2-rerun-20261204/model-download-hskvw to docker-desktop
+7m14s       Normal    Provisioning            persistentvolumeclaim/inference-data   External provisioner is provisioning volume for claim "mlops-hw2-rerun-20261204/inference-data"
+7m14s       Normal    ExternalProvisioning    persistentvolumeclaim/inference-data   Waiting for a volume to be created either by the external provisioner 'docker.io/hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+7m14s       Warning   FailedScheduling        pod/model-storage-587c8594fb-7gjmp     0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+7m13s       Normal    Pulled                  pod/model-storage-587c8594fb-7gjmp     Container image "python:3.12.13-slim" already present on machine
+7m13s       Normal    Created                 pod/model-storage-587c8594fb-7gjmp     Created container: anchor
+7m13s       Normal    Started                 pod/model-storage-587c8594fb-7gjmp     Started container anchor
+7m13s       Normal    Started                 pod/model-download-hskvw               Started container download
+7m13s       Normal    Created                 pod/model-download-hskvw               Created container: download
+7m13s       Normal    Pulled                  pod/model-download-hskvw               Container image "python:3.12.13-slim" already present on machine
+7m9s        Normal    ScalingReplicaSet       deployment/redis                       Scaled up replica set redis-6cbbc985c from 0 to 1
+7m9s        Normal    Completed               job/model-download                     Job completed
+7m9s        Normal    SuccessfulCreate        replicaset/redis-6cbbc985c             Created pod: redis-6cbbc985c-5vqkn
+7m9s        Normal    Scheduled               pod/redis-6cbbc985c-5vqkn              Successfully assigned mlops-hw2-rerun-20261204/redis-6cbbc985c-5vqkn to docker-desktop
+7m8s        Normal    Pulled                  pod/redis-6cbbc985c-5vqkn              Container image "redis:7.4.7-alpine" already present on machine
+7m8s        Normal    Started                 pod/redis-6cbbc985c-5vqkn              Started container redis
+7m8s        Normal    Created                 pod/redis-6cbbc985c-5vqkn              Created container: redis
+7m7s        Normal    ScalingReplicaSet       deployment/inference                   Scaled up replica set inference-c4f5f7cc6 from 0 to 2
+7m7s        Normal    Scheduled               pod/inference-c4f5f7cc6-lvpf7          Successfully assigned mlops-hw2-rerun-20261204/inference-c4f5f7cc6-lvpf7 to docker-desktop
+7m7s        Normal    Pulled                  pod/inference-c4f5f7cc6-lvpf7          Container image "mlops-hw2:v2.0.0" already present on machine
+7m7s        Normal    Created                 pod/inference-c4f5f7cc6-lvpf7          Created container: inference
+7m7s        Normal    Scheduled               pod/inference-c4f5f7cc6-q29km          Successfully assigned mlops-hw2-rerun-20261204/inference-c4f5f7cc6-q29km to docker-desktop
+7m7s        Normal    Pulled                  pod/inference-c4f5f7cc6-q29km          Container image "mlops-hw2:v2.0.0" already present on machine
+7m7s        Normal    Created                 pod/inference-c4f5f7cc6-q29km          Created container: inference
+7m7s        Normal    SuccessfulCreate        replicaset/inference-c4f5f7cc6         Created pod: inference-c4f5f7cc6-lvpf7
+7m7s        Normal    SuccessfulCreate        replicaset/inference-c4f5f7cc6         Created pod: inference-c4f5f7cc6-q29km
+7m6s        Normal    Started                 pod/inference-c4f5f7cc6-lvpf7          Started container inference
+7m6s        Normal    Started                 pod/inference-c4f5f7cc6-q29km          Started container inference
+7m          Normal    Pulled                  pod/dns-check                          Container image "python:3.12.13-slim" already present on machine
+7m          Normal    Started                 pod/dns-check                          Started container dns-check
+7m          Normal    Created                 pod/dns-check                          Created container: dns-check
+7m          Normal    Scheduled               pod/dns-check                          Successfully assigned mlops-hw2-rerun-20261204/dns-check to docker-desktop
+6m52s       Normal    SuccessfulCreate        replicaset/inference-7d7b9d748c        Created pod: inference-7d7b9d748c-x5bl7
+6m52s       Normal    ScalingReplicaSet       deployment/inference                   Scaled up replica set inference-7d7b9d748c from 0 to 1
+6m52s       Normal    Pulled                  pod/inference-7d7b9d748c-x5bl7         Container image "mlops-hw2:v2.0.0" already present on machine
+6m52s       Normal    Scheduled               pod/inference-7d7b9d748c-x5bl7         Successfully assigned mlops-hw2-rerun-20261204/inference-7d7b9d748c-x5bl7 to docker-desktop
+6m51s       Normal    Started                 pod/inference-7d7b9d748c-x5bl7         Started container inference
+6m51s       Normal    Created                 pod/inference-7d7b9d748c-x5bl7         Created container: inference
+6m46s       Normal    Killing                 pod/inference-c4f5f7cc6-lvpf7          Stopping container inference
+6m46s       Normal    ScalingReplicaSet       deployment/inference                   Scaled up replica set inference-7d7b9d748c from 1 to 2
+6m46s       Normal    ScalingReplicaSet       deployment/inference                   Scaled down replica set inference-c4f5f7cc6 from 2 to 1
+6m46s       Normal    SuccessfulCreate        replicaset/inference-7d7b9d748c        Created pod: inference-7d7b9d748c-s6zld
+6m46s       Normal    SuccessfulDelete        replicaset/inference-c4f5f7cc6         Deleted pod: inference-c4f5f7cc6-lvpf7
+6m46s       Normal    Scheduled               pod/inference-7d7b9d748c-s6zld         Successfully assigned mlops-hw2-rerun-20261204/inference-7d7b9d748c-s6zld to docker-desktop
+6m45s       Normal    Started                 pod/inference-7d7b9d748c-s6zld         Started container inference
+6m45s       Normal    Pulled                  pod/inference-7d7b9d748c-s6zld         Container image "mlops-hw2:v2.0.0" already present on machine
+6m45s       Normal    Created                 pod/inference-7d7b9d748c-s6zld         Created container: inference
+6m39s       Normal    SuccessfulDelete        replicaset/inference-c4f5f7cc6         Deleted pod: inference-c4f5f7cc6-q29km
+6m39s       Normal    ScalingReplicaSet       deployment/inference                   Scaled down replica set inference-c4f5f7cc6 from 1 to 0
+6m39s       Normal    Killing                 pod/inference-c4f5f7cc6-q29km          Stopping container inference
+6m34s       Normal    SuccessfulCreate        replicaset/inference-5c5ddf49d7        Created pod: inference-5c5ddf49d7-9f2s8
+6m34s       Normal    ScalingReplicaSet       deployment/inference                   Scaled up replica set inference-5c5ddf49d7 from 0 to 1
+6m34s       Normal    Scheduled               pod/inference-5c5ddf49d7-9f2s8         Successfully assigned mlops-hw2-rerun-20261204/inference-5c5ddf49d7-9f2s8 to docker-desktop
+6m33s       Normal    Started                 pod/inference-5c5ddf49d7-9f2s8         Started container inference
+6m33s       Normal    Pulled                  pod/inference-5c5ddf49d7-9f2s8         Container image "mlops-hw2:v2.0.0" already present on machine
+6m33s       Normal    Created                 pod/inference-5c5ddf49d7-9f2s8         Created container: inference
+6m29s       Normal    SuccessfulCreate        replicaset/inference-5c5ddf49d7        Created pod: inference-5c5ddf49d7-f7qnd
+6m29s       Normal    Killing                 pod/inference-7d7b9d748c-s6zld         Stopping container inference
+6m29s       Normal    ScalingReplicaSet       deployment/inference                   Scaled down replica set inference-7d7b9d748c from 2 to 1
+6m29s       Normal    Scheduled               pod/inference-5c5ddf49d7-f7qnd         Successfully assigned mlops-hw2-rerun-20261204/inference-5c5ddf49d7-f7qnd to docker-desktop
+6m29s       Normal    SuccessfulDelete        replicaset/inference-7d7b9d748c        Deleted pod: inference-7d7b9d748c-s6zld
+6m28s       Normal    Pulled                  pod/inference-5c5ddf49d7-f7qnd         Container image "mlops-hw2:v2.0.0" already present on machine
+6m28s       Normal    Created                 pod/inference-5c5ddf49d7-f7qnd         Created container: inference
+6m28s       Normal    Started                 pod/inference-5c5ddf49d7-f7qnd         Started container inference
+6m22s       Normal    Killing                 pod/inference-7d7b9d748c-x5bl7         Stopping container inference
+6m22s       Normal    ScalingReplicaSet       deployment/inference                   Scaled down replica set inference-7d7b9d748c from 1 to 0
+6m22s       Normal    SuccessfulDelete        replicaset/inference-7d7b9d748c        Deleted pod: inference-7d7b9d748c-x5bl7
+6m16s       Normal    Killing                 pod/inference-5c5ddf49d7-9f2s8         Stopping container inference
+6m16s       Normal    SuccessfulCreate        replicaset/inference-5c5ddf49d7        Created pod: inference-5c5ddf49d7-6s2wr
+6m16s       Normal    Scheduled               pod/inference-5c5ddf49d7-6s2wr         Successfully assigned mlops-hw2-rerun-20261204/inference-5c5ddf49d7-6s2wr to docker-desktop
+6m15s       Normal    Pulled                  pod/inference-5c5ddf49d7-6s2wr         Container image "mlops-hw2:v2.0.0" already present on machine
+6m15s       Normal    Created                 pod/inference-5c5ddf49d7-6s2wr         Created container: inference
+6m15s       Normal    Started                 pod/inference-5c5ddf49d7-6s2wr         Started container inference
+6m4s        Normal    Killing                 pod/inference-5c5ddf49d7-6s2wr         Stopping container inference
+6m3s        Normal    Started                 pod/inference-5c5ddf49d7-vrlsb         Started container inference
+6m3s        Normal    Pulled                  pod/inference-5c5ddf49d7-vrlsb         Container image "mlops-hw2:v2.0.0" already present on machine
+6m3s        Normal    SuccessfulCreate        replicaset/inference-5c5ddf49d7        Created pod: inference-5c5ddf49d7-vrlsb
+6m3s        Normal    Created                 pod/inference-5c5ddf49d7-vrlsb         Created container: inference
+6m3s        Normal    Scheduled               pod/inference-5c5ddf49d7-vrlsb         Successfully assigned mlops-hw2-rerun-20261204/inference-5c5ddf49d7-vrlsb to docker-desktop
+5m51s       Normal    Started                 pod/inference-55bdc67b4d-zn9jj         Started container inference
+5m51s       Normal    Pulled                  pod/inference-55bdc67b4d-zn9jj         Container image "mlops-hw2:v2.0.1" already present on machine
+5m51s       Normal    Scheduled               pod/inference-55bdc67b4d-zn9jj         Successfully assigned mlops-hw2-rerun-20261204/inference-55bdc67b4d-zn9jj to docker-desktop
+5m51s       Normal    SuccessfulCreate        replicaset/inference-55bdc67b4d        Created pod: inference-55bdc67b4d-zn9jj
+5m51s       Normal    Created                 pod/inference-55bdc67b4d-zn9jj         Created container: inference
+5m46s       Normal    SuccessfulCreate        replicaset/inference-55bdc67b4d        Created pod: inference-55bdc67b4d-gmgc2
+5m46s       Normal    Killing                 pod/inference-5c5ddf49d7-vrlsb         Stopping container inference
+5m46s       Normal    SuccessfulDelete        replicaset/inference-5c5ddf49d7        Deleted pod: inference-5c5ddf49d7-vrlsb
+5m46s       Normal    Scheduled               pod/inference-55bdc67b4d-gmgc2         Successfully assigned mlops-hw2-rerun-20261204/inference-55bdc67b4d-gmgc2 to docker-desktop
+5m45s       Normal    Created                 pod/inference-55bdc67b4d-gmgc2         Created container: inference
+5m45s       Normal    Started                 pod/inference-55bdc67b4d-gmgc2         Started container inference
+5m45s       Normal    Pulled                  pod/inference-55bdc67b4d-gmgc2         Container image "mlops-hw2:v2.0.1" already present on machine
+5m39s       Normal    Killing                 pod/inference-5c5ddf49d7-f7qnd         Stopping container inference
+5m39s       Normal    SuccessfulDelete        replicaset/inference-5c5ddf49d7        Deleted pod: inference-5c5ddf49d7-f7qnd
+5m34s       Normal    Scheduled               pod/inference-5c5ddf49d7-sbg2x         Successfully assigned mlops-hw2-rerun-20261204/inference-5c5ddf49d7-sbg2x to docker-desktop
+5m34s       Normal    SuccessfulCreate        replicaset/inference-5c5ddf49d7        Created pod: inference-5c5ddf49d7-sbg2x
+5m33s       Normal    Started                 pod/inference-5c5ddf49d7-sbg2x         Started container inference
+5m33s       Normal    Pulled                  pod/inference-5c5ddf49d7-sbg2x         Container image "mlops-hw2:v2.0.0" already present on machine
+5m33s       Normal    Created                 pod/inference-5c5ddf49d7-sbg2x         Created container: inference
+5m28s       Normal    ScalingReplicaSet       deployment/inference                   Scaled up replica set inference-5c5ddf49d7 from 1 to 2
+5m28s       Normal    SuccessfulCreate        replicaset/inference-5c5ddf49d7        Created pod: inference-5c5ddf49d7-kgrp6
+5m28s       Normal    Killing                 pod/inference-55bdc67b4d-gmgc2         Stopping container inference
+5m28s       Normal    Scheduled               pod/inference-5c5ddf49d7-kgrp6         Successfully assigned mlops-hw2-rerun-20261204/inference-5c5ddf49d7-kgrp6 to docker-desktop
+5m28s       Normal    SuccessfulDelete        replicaset/inference-55bdc67b4d        Deleted pod: inference-55bdc67b4d-gmgc2
+5m27s       Normal    Started                 pod/inference-5c5ddf49d7-kgrp6         Started container inference
+5m27s       Normal    Created                 pod/inference-5c5ddf49d7-kgrp6         Created container: inference
+5m27s       Normal    Pulled                  pod/inference-5c5ddf49d7-kgrp6         Container image "mlops-hw2:v2.0.0" already present on machine
+5m21s       Warning   Unhealthy               pod/inference-55bdc67b4d-zn9jj         Readiness probe failed: Get "http://10.1.0.48:8080/v2/health/ready": dial tcp 10.1.0.48:8080: connect: connection refused
+5m21s       Normal    SuccessfulDelete        replicaset/inference-55bdc67b4d        Deleted pod: inference-55bdc67b4d-zn9jj
+5m21s       Normal    Killing                 pod/inference-55bdc67b4d-zn9jj         Stopping container inference
+5m14s       Normal    Scheduled               pod/inference-load                     Successfully assigned mlops-hw2-rerun-20261204/inference-load to docker-desktop
+5m13s       Normal    Started                 pod/inference-load                     Started container inference-load
+5m13s       Normal    Created                 pod/inference-load                     Created container: inference-load
+5m13s       Normal    Pulled                  pod/inference-load                     Container image "python:3.12.13-slim" already present on machine
+5m1s        Normal    Scheduled               pod/inference-5c5ddf49d7-8msxz         Successfully assigned mlops-hw2-rerun-20261204/inference-5c5ddf49d7-8msxz to docker-desktop
+5m1s        Normal    SuccessfulRescale       horizontalpodautoscaler/inference      New size: 3; reason: cpu resource utilization (percentage of request) above target
+5m1s        Normal    SuccessfulCreate        replicaset/inference-5c5ddf49d7        Created pod: inference-5c5ddf49d7-8msxz
+5m          Normal    Pulled                  pod/inference-5c5ddf49d7-8msxz         Container image "mlops-hw2:v2.0.0" already present on machine
+5m          Normal    Created                 pod/inference-5c5ddf49d7-8msxz         Created container: inference
+5m          Normal    Started                 pod/inference-5c5ddf49d7-8msxz         Started container inference
+61s         Normal    SuccessfulRescale       horizontalpodautoscaler/inference      New size: 2; reason: All metrics below target
+61s         Normal    ScalingReplicaSet       deployment/inference                   (combined from similar events): Scaled down replica set inference-5c5ddf49d7 from 3 to 2
+61s         Normal    SuccessfulDelete        replicaset/inference-5c5ddf49d7        Deleted pod: inference-5c5ddf49d7-sbg2x
+61s         Normal    Killing                 pod/inference-5c5ddf49d7-sbg2x         Stopping container inference
