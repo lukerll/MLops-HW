@@ -57,11 +57,22 @@
               "exec": {
                 "command": [
                   "sh",
-                  "-c",
-                  "REDISCLI_AUTH=\"$REDIS_PASSWORD\" redis-cli ping | grep -q PONG"
+                  "-ec",
+                  "REDISCLI_AUTH=\"$REDIS_PASSWORD\" redis-cli --raw EXISTS mnist:gain | grep -qx 1"
                 ]
               },
               "periodSeconds": 5
+            },
+            "lifecycle": {
+              "postStart": {
+                "exec": {
+                  "command": [
+                    "sh",
+                    "-ec",
+                    "export REDISCLI_AUTH=\"$REDIS_PASSWORD\"; for attempt in $(seq 1 30); do if redis-cli ping 2>/dev/null | grep -q PONG; then redis-cli SET mnist:gain 1 | grep -q OK; exit 0; fi; sleep 1; done; exit 1"
+                  ]
+                }
+              }
             }
           }
         ]

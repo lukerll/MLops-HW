@@ -1,0 +1,4 @@
+deployment "redis" successfully rolled out
+Initial mnist:gain: 1
+SET mnist:gain 0: OK
+Changed mnist:gain: 0

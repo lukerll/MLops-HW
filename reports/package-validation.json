@@ -5,13 +5,14 @@
   "tests": 50,
   "model_and_original_tests": "unchanged",
   "manifests": "server dry-run passed",
-  "check_values": "consistent",
-  "course_schema": "not supplied",
+  "check_values": "check.yaml and db.json consistent with request examples and measured responses",
+  "course_schema": "checker field names and types verified from executable metadata",
   "workflow_branch_check": "configured",
   "workflow_release_tag": "hw2-release-*",
   "target_images": [
     "ghcr.io/lukerll/mlops-hw:v2.0.0",
     "ghcr.io/lukerll/mlops-hw:v2.0.1"
   ],
-  "published_images": "not verified; publication required"
+  "published_images": "not verified; publication required",
+  "official_checker": "first local run: 12/13, database 503; Redis initialization fixed and tested; repeat blocked by macOS code signing"
 }

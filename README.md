@@ -66,7 +66,7 @@ bash scripts/deploy_hw2.sh mlops-hw2-review ghcr.io/lukerll/mlops-hw:v2.0.0
 python3 scripts/accept_hw2.py mlops-hw2-review --second-image ghcr.io/lukerll/mlops-hw:v2.0.1
 ```
 
-Отправка ветки и публикация: [GIT_AND_RELEASE.md](GIT_AND_RELEASE.md). Публичная доступность указанных образов пока не подтверждена. Файл check.yaml согласован с настройками проекта, но его внешняя схема не проверена.
+Отправка ветки и публикация: [GIT_AND_RELEASE.md](GIT_AND_RELEASE.md). Публичная доступность указанных образов пока не подтверждена. Файлы check.yaml и db.json содержат настройки официальной проверки, включая ожидаемые ответы модели до и после изменения признака.
 
 ## Запросы
 
